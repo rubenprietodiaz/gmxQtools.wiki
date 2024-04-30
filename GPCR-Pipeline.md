@@ -44,7 +44,10 @@ In Maestro, protein and ligand preparation typically involve several steps to en
     - Export selected poses as pdb files.
     - Export GPCR as pdb file. We recommend to name it protein.pdb (default for -p in next step).
 
-6. **Prepare system for PyMemDyn**: at this point you have multiple ligands (and/or diferent poses for same ligand) as pdb files with residue name 'UNK' and the protein.
+
+
+# 2. PyMemDyn execution (setup_pym.py)
+At this point you have multiple ligands (and/or diferent poses for same ligand) as pdb files with residue name 'UNK' and the protein.
 
 Execute 'setup_pym.py' in the directory containing all the files to create complexes between ligand and receptor, generate parameters of the ligands using [Ligpargen](https://github.com/Isra3l/ligpargen), and rename the files properly for PyMemDyn. 
    
@@ -90,7 +93,6 @@ Execute 'setup_pym.py' in the directory containing all the files to create compl
    
 This creates a folder for each ligand, executes ligpargen for ligand parameters and generate scripts for pymemdyn execution (pymemdyn.sh inside ligand folder and submit_pym.sh for submitting to a cluster SLURM queue.
 
-# 2. PyMemDyn execution
 PyMemDyn is a standalone python package to setup membrane molecular dynamics calculations using the GROMACS set of programs. In the previous steps, you have prepared your system for PyMemDyn. For running it, execute submit_pym.sh file in your cluster.
 
 ```bash
@@ -99,7 +101,7 @@ sh submit_pym.sh
 
 Check the original repository [PyMemDyn](https://github.com/GPCR-ModSim/pymemdyn) for requirements, installation and tutorials. The necessary arguments were included in submit_pym.sh script in step 1.2.6, but you can modify pymemdyn.sh inside each folder with your preferences, or the generation of this script in `pym_setup.py`.
 
-# 3. Preparation of MD
+# 3. Preparation of MD (setup_md.py)
 For preparing the files for running an MD simulation, execute `setup_md.py` inside your directory (containing subdirectories for each ligand) after running pymemdyn.
 
 ```bash
@@ -122,7 +124,7 @@ For preparing the files for running an MD simulation, execute `setup_md.py` insi
 
 After that, you will get md_input_files. For submitting MD, to enter and execute `sh submit_md.sh`.
 
-# 4. Preparation of FEP
+# 4. Preparation of FEP (setup_fep.py)
 For preparing files for FEP, execute `setup_fep.py` inside your directory (containing subdirectories for each ligand) after running pymemdyn.
 
 ```bash
