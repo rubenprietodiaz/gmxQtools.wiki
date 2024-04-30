@@ -120,7 +120,7 @@ For preparing the files for running an MD simulation, execute `setup_md.py` insi
                     Limit of time for simulation (in hours)
 ```
 
-After that, you will get md_input_files. For submitting MD, to enter and execute `sh submit_md.sh`.
+After that, you will get md_input_files. For submitting MD, enter and execute `sh submit_md.sh`.
 
 # 4. Preparation of FEP (setup_fep.py)
 For preparing files for FEP, execute `setup_fep.py` inside your directory (containing subdirectories for each ligand) after running pymemdyn.
